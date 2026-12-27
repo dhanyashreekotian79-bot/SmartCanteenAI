@@ -1,0 +1,32 @@
+# Web Framework & ASGI Server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Database & Migrations
+SQLAlchemy==2.0.36
+alembic==1.14.0
+
+# Validation & Configuration
+pydantic==2.10.4
+pydantic-settings==2.7.0
+email-validator==2.2.0
+
+# Security & Authentication
+PyJWT==2.10.1
+bcrypt==4.2.1
+
+# Data & AI Foundation (used in later phases & installed cleanly here)
+pandas==2.2.3
+numpy==2.2.1
+scikit-learn==1.6.0
+
+# Background Scheduling
+apscheduler==3.10.4
+
+# Utilities
+python-dotenv==1.0.1
+python-multipart==0.0.20
+
+# Testing
+pytest==8.3.4
+httpx==0.28.1

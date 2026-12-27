@@ -1,0 +1,1 @@
+"""SmartCanteen AI subsystem package."""

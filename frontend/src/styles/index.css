@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 41% 93%; /* #F5F1E7 Warm Cream */
+    --foreground: 147 15% 17%; /* #26332C Charcoal */
+
+    --card: 0 0% 100%; /* #FFFFFF Soft White */
+    --card-foreground: 147 15% 17%;
+
+    --primary: 159 45% 16%; /* #173D30 Deep Forest Green */
+    --primary-foreground: 43 41% 96%;
+
+    --secondary: 125 19% 52%; /* #6E9D72 Sage Green */
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 31 76% 64%; /* #E9A45B Harvest Amber */
+    --accent-foreground: 159 45% 14%;
+
+    --muted: 42 30% 88%;
+    --muted-foreground: 150 9% 37%;
+
+    --destructive: 8 52% 47%; /* #B84A39 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 28% 83%;
+    --input: 40 28% 80%;
+    --ring: 159 45% 16%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-cream text-charcoal overflow-x-hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .editorial-grain {
+    background-image: radial-gradient(rgba(23, 61, 48, 0.04) 0.75px, transparent 0.75px);
+    background-size: 16px 16px;
+  }
+
+  .ai-grid-bg {
+    background-color: #102b22;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(110, 157, 114, 0.22), transparent 42%),
+      radial-gradient(circle at 85% 22%, rgba(233, 164, 91, 0.14), transparent 36%),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+  }
+}
