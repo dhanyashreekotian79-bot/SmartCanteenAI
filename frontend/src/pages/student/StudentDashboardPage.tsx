@@ -106,7 +106,7 @@ export function StudentDashboardPage() {
               Welcome back, {user?.full_name.split(" ")[0] ?? "Student"}
             </h1>
             <p className="text-sm text-cream-light/80">
-              What are you craving today? Browse live availability, check active orders, or ask our AI assistant.
+              Browse today&apos;s menu, track active orders, or ask our AI Guide for meal ideas.
             </p>
           </div>
           <Button asChild variant="accent" className="rounded-full">
@@ -195,7 +195,7 @@ export function StudentDashboardPage() {
         <div className="flex items-end justify-between gap-3">
           <div>
             <Badge variant="sage" className="mb-1.5">
-              Based on your taste &amp; availability
+              Picked for you
             </Badge>
             <h2 className="font-display text-2xl font-extrabold text-forest">Recommended for You</h2>
           </div>

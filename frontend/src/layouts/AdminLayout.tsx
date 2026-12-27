@@ -27,15 +27,15 @@ import { cn, getInitials } from "@/lib/utils";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "/api/v1";
 
-const ADMIN_NAV: { to: string; label: string; icon: typeof LayoutDashboard; end: boolean; phase?: string }[] = [
+const ADMIN_NAV: { to: string; label: string; icon: typeof LayoutDashboard; end: boolean }[] = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "/admin/menu", label: "Menu & Recipes", icon: Utensils, end: false },
-  { to: "/admin/orders", label: "Order Queue", icon: ClipboardList, end: false },
+  { to: "/admin/orders", label: "Orders", icon: ClipboardList, end: false },
   { to: "/admin/inventory", label: "Inventory", icon: Package, end: false },
   { to: "/admin/preparation", label: "Preparation", icon: ChefHat, end: false },
   { to: "/admin/wastage", label: "Food Wastage", icon: Trash2, end: false },
-  { to: "/admin/reports", label: "Analytics", icon: BarChart3, end: false },
-  { to: "/admin/ai-control", label: "AI Control Center", icon: Bot, end: false },
+  { to: "/admin/reports", label: "Reports", icon: BarChart3, end: false },
+  { to: "/admin/ai-control", label: "AI Assistant", icon: Bot, end: false },
   { to: "/admin/recommendations", label: "AI Approvals", icon: Sparkles, end: false },
   { to: "/admin/notifications", label: "Notifications", icon: Bell, end: false },
   { to: "/admin/settings", label: "Settings", icon: Settings, end: false },
@@ -114,11 +114,6 @@ export function AdminLayout() {
               <item.icon className="h-4 w-4 text-amber-harvest" />
               {item.label}
             </span>
-            {item.phase && (
-              <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-sage-light">
-                {item.phase}
-              </span>
-            )}
           </NavLink>
         ))}
       </div>
@@ -127,7 +122,7 @@ export function AdminLayout() {
         <div className="flex items-center gap-2 rounded-xl bg-forest-deep/80 px-3 py-2.5 text-xs">
           <Activity className={cn("h-4 w-4 shrink-0", schedRunning ? "text-sage-light animate-pulse" : "text-amber-harvest")} />
           <span className="truncate text-cream-light/85">
-            {schedRunning ? "Scheduler Active · Live" : "Agent Ready · Standby"}
+            {schedRunning ? "AI Assistant On" : "AI Assistant Ready"}
           </span>
         </div>
 
@@ -137,7 +132,7 @@ export function AdminLayout() {
               {user ? getInitials(user.full_name) : "AD"}
             </div>
             <div className="min-w-0">
-              <p className="truncate text-xs font-semibold text-white">{user?.full_name ?? "Admin Preview"}</p>
+              <p className="truncate text-xs font-semibold text-white">{user?.full_name ?? "Admin"}</p>
               <p className="truncate text-[10px] text-sage-light">{user?.role ?? "ADMIN"}</p>
             </div>
           </div>
@@ -197,9 +192,9 @@ export function AdminLayout() {
               <Menu className="h-5 w-5" />
             </button>
             <div>
-              <p className="font-display text-sm font-bold text-forest">Canteen Command Center</p>
+              <p className="font-display text-sm font-bold text-forest">Admin Panel</p>
               <p className="hidden text-xs text-charcoal-subtle sm:block">
-                Fresh Intelligence Operations &amp; AI Governance
+                Manage your canteen
               </p>
             </div>
           </div>
@@ -219,11 +214,8 @@ export function AdminLayout() {
                 </span>
               )}
             </Button>
-            <Button variant="outline" size="sm" onClick={() => navigate("/design-system")} className="rounded-full">
-              Design System
-            </Button>
             <Button variant="soft" size="sm" onClick={() => navigate("/student/menu")} className="rounded-full">
-              Student View
+              View Menu
             </Button>
           </div>
         </header>

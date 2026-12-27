@@ -96,10 +96,10 @@ export function AdminReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Badge variant="sage" className="mb-1.5">100% Database-Verified Recharts</Badge>
-          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Analytics &amp; Reporting</h1>
+          <Badge variant="sage" className="mb-1.5">Live Data</Badge>
+          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Reports</h1>
           <p className="text-sm text-charcoal-muted">
-            Actuals and AI predictions are strictly distinguished. Empty ranges never show fabricated figures.
+            View sales, popular dishes, wastage, and download CSV reports.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -137,7 +137,7 @@ export function AdminReportsPage() {
           <Card>
             <CardHeader>
               <CardTitle>Daily Sales &amp; Order Volume</CardTitle>
-              <CardDescription>Line chart of non-cancelled orders.</CardDescription>
+              <CardDescription>Sales trend over your selected dates.</CardDescription>
             </CardHeader>
             <CardContent className="h-[260px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -158,7 +158,7 @@ export function AdminReportsPage() {
           <Card>
             <CardHeader>
               <CardTitle>Weekly &amp; Monthly Sales</CardTitle>
-              <CardDescription>Aggregated ISO weeks ({d.weekly_sales.length}) · Months ({d.monthly_sales.length})</CardDescription>
+              <CardDescription>Weeks ({d.weekly_sales.length}) · Months ({d.monthly_sales.length})</CardDescription>
             </CardHeader>
             <CardContent className="h-[260px]">
               <ResponsiveContainer width="100%" height="100%">
@@ -255,15 +255,15 @@ export function AdminReportsPage() {
       {/* Demand Prediction vs Actual Comparison */}
       <Card>
         <CardHeader>
-          <CardTitle>Demand Prediction Evaluation (Predicted vs Actual)</CardTitle>
+          <CardTitle>Forecast vs Actual Orders</CardTitle>
           <CardDescription>
-            AI forecasts are plotted separately from verified actual order quantities (null actuals remain blank).
+            Compare predicted demand with real orders placed.
           </CardDescription>
         </CardHeader>
         <CardContent className="h-[260px]">
           {!d?.has_prediction_data ? (
             <div className="flex h-full items-center justify-center text-sm text-charcoal-muted">
-              No predictions stored yet for this date range. Run Demand Analysis in the AI Control Center.
+              No forecasts for this date range yet. Run Demand Analysis in AI Assistant.
             </div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">

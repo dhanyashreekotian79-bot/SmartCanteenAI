@@ -72,9 +72,9 @@ export function StudentMenuPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-extrabold text-forest">Fresh Campus Menu</h1>
+          <h1 className="font-display text-3xl font-extrabold text-forest">Menu</h1>
           <p className="text-sm text-charcoal-muted">
-            Filter live dishes by category, dietary preference, budget, and preparation time.
+            Search and filter today&apos;s available dishes.
           </p>
         </div>
         <span className="text-xs font-semibold text-charcoal-subtle tabular-nums">

@@ -252,8 +252,7 @@ export function CartDrawer() {
                   <div className="flex items-start gap-2.5 rounded-xl border border-amber-harvest/40 bg-amber-tint p-3 text-xs text-forest">
                     <Wallet className="mt-0.5 h-4 w-4 shrink-0 text-amber-deep" />
                     <p>
-                      <span className="font-bold">Pay at Counter (Cash/UPI on pickup).</span> Your order stays{" "}
-                      <strong>PENDING</strong> payment confirmation until settled at the canteen counter.
+                      <span className="font-bold">Pay at Counter</span> when you pick up your order (Cash or UPI).
                     </p>
                   </div>
 

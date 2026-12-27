@@ -230,21 +230,20 @@ export function AIControlCenterPage() {
           <div className="space-y-2">
             <Badge variant="ai-live">
               <Sparkles className="h-3.5 w-3.5 text-amber-harvest" />
-              AI Control Center · {st?.registered_tools_count ?? 0} Registered Tools
+              AI Assistant
             </Badge>
             <h1 className="font-display text-2xl font-extrabold sm:text-3xl">
-              SmartCanteen Intelligent Manager
+              SmartCanteen AI Manager
             </h1>
             <p className="max-w-2xl text-sm text-cream-light/75">
-              Integrated autonomous manager connected across Menu, Orders, Inventory, Recipes,
-              Preparation, Wastage, Reports, and Notifications.
+              Ask questions, forecast demand, check stock, and spot food waste — all suggestions wait for your approval.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button asChild variant="accent" size="sm" className="rounded-full">
               <Link to="/admin/recommendations">
                 <ShieldAlert className="h-4 w-4" />
-                Approval Center ({st?.pending_approvals ?? 0})
+                Approvals ({st?.pending_approvals ?? 0})
               </Link>
             </Button>
             <Button variant="ai-outline" size="sm" className="rounded-full" onClick={invalidateAll}>
@@ -287,20 +286,20 @@ export function AIControlCenterPage() {
       {/* Main Tabbed Workspace */}
       <Tabs defaultValue="chat">
         <TabsList className="flex-wrap">
-          <TabsTrigger value="chat">Agent Chat &amp; Trace</TabsTrigger>
-          <TabsTrigger value="activity">Live Activity ({activityQuery.data?.length ?? 0})</TabsTrigger>
-          <TabsTrigger value="scheduler">Scheduler Jobs</TabsTrigger>
-          <TabsTrigger value="audit">Audit &amp; Retry</TabsTrigger>
-          <TabsTrigger value="tools">Tool Registry ({toolsQuery.data?.length ?? 0})</TabsTrigger>
+          <TabsTrigger value="chat">Ask AI</TabsTrigger>
+          <TabsTrigger value="activity">Activity ({activityQuery.data?.length ?? 0})</TabsTrigger>
+          <TabsTrigger value="scheduler">Auto Tasks</TabsTrigger>
+          <TabsTrigger value="audit">History</TabsTrigger>
+          <TabsTrigger value="tools">Capabilities ({toolsQuery.data?.length ?? 0})</TabsTrigger>
         </TabsList>
 
         {/* Agent Chat */}
         <TabsContent value="chat" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Operational Agent Chat</CardTitle>
+              <CardTitle>Ask AI</CardTitle>
               <CardDescription>
-                Try multi-step requests like &ldquo;Analyse tomorrow&apos;s breakfast demand.&rdquo; — executes real tools and stages approval requests.
+                Type a quick request like &ldquo;Analyse tomorrow&apos;s breakfast demand.&rdquo; or pick a shortcut below.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -325,7 +324,7 @@ export function AIControlCenterPage() {
                 className="flex flex-col gap-2 sm:flex-row"
               >
                 <Input
-                  placeholder="Ask SmartCanteen Intelligent Manager to run an analysis…"
+                  placeholder="Ask anything about demand, stock, orders, or waste…"
                   className="h-11 rounded-full"
                   value={command}
                   onChange={(e) => setCommand(e.target.value)}
@@ -355,14 +354,11 @@ export function AIControlCenterPage() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 font-display font-bold text-forest">
                       <CheckCircle2 className="h-4 w-4 text-sage-dark" />
-                      Run #{lastResult.run_id} · {lastResult.task_type}
+                      {lastResult.task_type} complete
                     </span>
-                    <Badge variant="sage">{lastResult.tools_invoked.length} tools executed</Badge>
+                    <Badge variant="sage">{lastResult.tools_invoked.length} steps</Badge>
                   </div>
                   <p className="mt-1.5 text-charcoal">{lastResult.summary}</p>
-                  <p className="mt-2 text-xs text-charcoal-muted">
-                    Execution chain: <code>{lastResult.tools_invoked.join(" → ")}</code>
-                  </p>
                 </div>
               )}
 
@@ -393,9 +389,9 @@ export function AIControlCenterPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Activity className="h-5 w-5 text-forest" />
-                Live Chronological Activity Stream
+                Recent Activity
               </CardTitle>
-              <CardDescription>Real backend database events auto-polled every 8 seconds.</CardDescription>
+              <CardDescription>Updates automatically every few seconds.</CardDescription>
             </CardHeader>
             <CardContent className="max-h-[480px] divide-y divide-surface-border/70 overflow-y-auto text-xs">
               {(activityQuery.data ?? []).length === 0 ? (
@@ -425,9 +421,9 @@ export function AIControlCenterPage() {
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <CalendarClock className="h-5 w-5 text-forest" />
-                  Background Scheduler Jobs
+                  Automatic Tasks
                 </CardTitle>
-                <CardDescription>Singleton APScheduler guarded against duplicate execution.</CardDescription>
+                <CardDescription>Scheduled checks that run automatically in the background.</CardDescription>
               </div>
               <Badge variant={schedQuery.data?.running ? "success" : "amber"}>
                 {schedQuery.data?.running ? "RUNNING" : "STANDBY"}
@@ -464,8 +460,8 @@ export function AIControlCenterPage() {
         <TabsContent value="audit">
           <Card>
             <CardHeader>
-              <CardTitle>AI Audit Logs &amp; Failure Retry</CardTitle>
-              <CardDescription>Every execution record is preserved; failed runs can be safely retried.</CardDescription>
+              <CardTitle>Run History</CardTitle>
+              <CardDescription>Past AI checks. You can re-run any task if needed.</CardDescription>
             </CardHeader>
             <CardContent className="max-h-[480px] divide-y divide-surface-border/70 overflow-y-auto text-xs">
               {(logsQuery.data ?? []).map((log) => (
@@ -500,7 +496,7 @@ export function AIControlCenterPage() {
         <TabsContent value="tools">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Wrench className="h-4 w-4 text-forest" /> Registered Python Tool Catalog</CardTitle>
+              <CardTitle className="flex items-center gap-2"><Wrench className="h-4 w-4 text-forest" /> AI Capabilities</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 md:grid-cols-2">
               {(toolsQuery.data ?? []).map((t) => (

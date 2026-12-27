@@ -76,13 +76,13 @@ export function AdminDashboardPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Badge variant="sage" className="mb-1.5">
-            Live SQLite Analytics
+            Live Summary
           </Badge>
           <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">
-            Operations Dashboard
+            Overview
           </h1>
           <p className="text-sm text-charcoal-muted">
-            Every metric, chart, and alert below is calculated live from database records.
+            Today&apos;s orders, sales, stock alerts, and food waste at a glance.
           </p>
         </div>
 
@@ -165,7 +165,7 @@ export function AdminDashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>Daily Sales (7 Days)</CardTitle>
-            <CardDescription>Live non-cancelled order revenue by day.</CardDescription>
+            <CardDescription>Completed and active order revenue.</CardDescription>
           </CardHeader>
           <CardContent className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -265,7 +265,7 @@ export function AdminDashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>Top &amp; Slow Items</CardTitle>
-            <CardDescription>Computed from actual order_items volume.</CardDescription>
+            <CardDescription>Best-selling and slow-moving dishes.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
             <div>
@@ -323,7 +323,7 @@ export function AdminDashboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>Recent Activity</CardTitle>
-            <CardDescription>Latest security &amp; operational audit trail.</CardDescription>
+            <CardDescription>Latest canteen updates.</CardDescription>
           </CardHeader>
           <CardContent className="divide-y divide-surface-border/70 text-xs">
             {d.recent_activity.slice(0, 6).map((a) => (

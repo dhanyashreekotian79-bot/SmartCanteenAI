@@ -239,7 +239,7 @@ export function AdminMenuPage() {
         <div>
           <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Menu &amp; Recipes</h1>
           <p className="text-sm text-charcoal-muted">
-            Full CRUD for food items, image uploads, availability toggles, and ingredient recipes.
+            Add or edit dishes, update availability, upload photos, and manage recipes.
           </p>
         </div>
         <Button onClick={openCreate} className="rounded-full">
@@ -255,7 +255,7 @@ export function AdminMenuPage() {
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>{editing ? `Edit ${editing.name}` : "Add New Food Item"}</DialogTitle>
-            <DialogDescription>All updates save directly to the live SQLite menu catalog.</DialogDescription>
+            <DialogDescription>Changes appear immediately on the student menu.</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-1">
             <div className="grid gap-3 sm:grid-cols-2">

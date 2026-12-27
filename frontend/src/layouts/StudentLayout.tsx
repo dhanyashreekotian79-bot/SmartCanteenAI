@@ -130,7 +130,7 @@ export function StudentLayout() {
                     {user.email}
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => navigate("/")}>Landing Page</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate("/")}>Home</DropdownMenuItem>
                   <DropdownMenuItem onClick={() => navigate("/student/notifications")}>
                     Notifications ({unreadCount})
                   </DropdownMenuItem>

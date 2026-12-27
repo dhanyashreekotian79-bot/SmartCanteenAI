@@ -81,8 +81,8 @@ export function AdminOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Order Queue (Kanban)</h1>
-          <p className="text-sm text-charcoal-muted">Auto-refreshes every 15s. Paid orders require explicit confirmation &amp; reason before cancelling.</p>
+          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Orders</h1>
+          <p className="text-sm text-charcoal-muted">Track and update incoming orders. Updates automatically.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <div className="relative">
@@ -175,7 +175,7 @@ export function AdminOrdersPage() {
             <DialogDescription>
               {cancelOrder?.payment_status === "PAID"
                 ? "Warning: This order is marked PAID. Cancelling will record a REFUNDED status and restore stock."
-                : "Reserved slot capacity and recipe ingredient stock will be restored atomically."}
+                : "The pickup slot and ingredient stock will be restored automatically."}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-1.5">

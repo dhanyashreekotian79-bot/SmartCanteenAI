@@ -37,35 +37,35 @@ const CATEGORY_ICON_MAP = {
 const HOW_IT_WORKS = [
   {
     step: "01",
-    title: "Browse Live Campus Menu",
-    desc: "Filter fresh meals by category, dietary preference, calories, and real-time kitchen availability.",
+    title: "Browse the Menu",
+    desc: "See what is freshly available right now by category, diet, or price.",
     icon: UtensilsCrossed,
   },
   {
     step: "02",
-    title: "Book Your Pickup Slot",
-    desc: "Reserve a low-queue 15–30 minute window between lectures so your food is hot when you arrive.",
+    title: "Pick a Time Slot",
+    desc: "Choose a convenient pickup window so your food is ready on time.",
     icon: CalendarClock,
   },
   {
     step: "03",
-    title: "Smart Kitchen Forecasting",
-    desc: "Our AI manager translates pre-orders and historical demand into right-sized cooking batches.",
+    title: "Cook What's Needed",
+    desc: "Smart planning helps the kitchen prepare the right amount each day.",
     icon: BarChart3,
   },
   {
     step: "04",
-    title: "Skip Lines & Cut Waste",
-    desc: "Track readiness live while campus kitchens reduce surplus preparation and expiring stock.",
+    title: "Less Waiting, Less Waste",
+    desc: "Track your order live and help cut leftover campus food.",
     icon: Leaf,
   },
 ];
 
 const ORDERING_BENEFITS = [
-  "Real-time menu availability linked to kitchen recipes",
-  "Capacity-managed pickup slots to eliminate midday queues",
-  "Transparent allergens, nutrition, and preparation times",
-  "Protected accounts with role-based security & audit trails",
+  "Live menu updates when items sell out",
+  "Easy pickup slots to avoid long queues",
+  "Clear prices, diet tags, and prep times",
+  "Safe, personal student and admin accounts",
 ];
 
 export function LandingPage() {
@@ -143,7 +143,7 @@ export function LandingPage() {
             >
               <Badge variant="sage" className="px-3.5 py-1">
                 <Sparkles className="h-3.5 w-3.5 text-sage-dark" />
-                Fresh Intelligence · AI-Powered Campus Dining
+                Smart Campus Dining
               </Badge>
 
               <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-forest sm:text-5xl lg:text-[3.4rem]">
@@ -152,8 +152,8 @@ export function LandingPage() {
               </h1>
 
               <p className="max-w-xl text-base leading-relaxed text-charcoal-muted sm:text-lg">
-                Pre-order freshly prepared meals with smart pickup slots, real-time kitchen availability,
-                and an autonomous AI manager engineered to predict demand and cut daily food waste.
+                Order fresh meals in advance, choose a pickup slot, and track your food live — with
+                smart planning that reduces food waste.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -175,11 +175,11 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-charcoal-subtle">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-sage-dark" />
-                  Zero fake menus — live SQLite catalog
+                  Live daily menu
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-forest" />
-                  Role-secured Student &amp; Admin portals
+                  Pay easily at pickup
                 </span>
               </div>
             </motion.div>
@@ -266,13 +266,13 @@ export function LandingPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <Badge variant="sage" className="mb-2">
-                Live Canteen Catalog
+                Popular Today
               </Badge>
               <h2 className="font-display text-3xl font-extrabold text-forest">
                 Today&apos;s Popular Food
               </h2>
               <p className="mt-1 text-sm text-charcoal-muted">
-                Featured dishes loaded live from the SmartCanteen AI database.
+                Student favorites available right now.
               </p>
             </div>
             <Button asChild variant="outline" className="rounded-full bg-white">
@@ -292,7 +292,7 @@ export function LandingPage() {
               </div>
             ) : popularQuery.isError ? (
               <ErrorState
-                message="Start the FastAPI backend to view today's live featured campus dishes."
+                message="Could not load today's menu. Please try again."
                 onRetry={() => void popularQuery.refetch()}
               />
             ) : !popularQuery.data || popularQuery.data.items.length === 0 ? (
@@ -357,7 +357,7 @@ export function LandingPage() {
               })}
               {categoriesQuery.isError && (
                 <p className="col-span-full text-sm text-charcoal-muted">
-                  Categories will appear once the backend API is running.
+                  Categories are unavailable right now. Please try again.
                 </p>
               )}
             </div>
@@ -400,17 +400,16 @@ export function LandingPage() {
                   AI-Powered Demand Management
                 </h2>
                 <p className="max-w-xl text-sm leading-relaxed text-cream-light/80 sm:text-base">
-                  Using historical order patterns, meal windows, and recipe linkages, the SmartCanteen
-                  Intelligent Manager predicts upcoming dish demand, flags imminent low stock, detects
-                  delayed orders, and proposes right-sized preparation batches — always requiring
-                  administrator approval before committing consequential changes.
+                  SmartCanteen predicts how much food students will order, alerts staff when stock runs
+                  low, and suggests the right amount to cook — always reviewed by canteen staff before
+                  any change.
                 </p>
               </div>
               <div className="mt-7 grid gap-3 sm:grid-cols-3">
                 {[
-                  { title: "Demand Forecast", desc: "Item & slot-level ML predictions" },
-                  { title: "Tool Execution", desc: "Verified, audited Python tools" },
-                  { title: "Human Governance", desc: "Admin approval gates on mutations" },
+                  { title: "Demand Forecast", desc: "Know what to cook ahead" },
+                  { title: "Stock Alerts", desc: "Spot low ingredients early" },
+                  { title: "Staff Control", desc: "Every change needs approval" },
                 ].map((card) => (
                   <div key={card.title} className="rounded-2xl border border-white/15 bg-white/5 p-4">
                     <p className="font-display text-sm font-bold text-amber-harvest">{card.title}</p>
@@ -431,9 +430,8 @@ export function LandingPage() {
                 Food Waste Reduction
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
-                Every spoiled, expired, or over-prepared batch is logged with its exact financial and
-                quantity cost. The AI Waste Reduction module surfaces chronic over-prep patterns and
-                suggests daily prep adjustments and near-expiry specials before food goes unused.
+                Leftover or expired food is logged clearly so the kitchen can adjust daily quantities
+                and waste less tomorrow.
               </p>
             </div>
 
@@ -442,12 +440,11 @@ export function LandingPage() {
                 <Leaf className="h-5 w-5" />
               </div>
               <h3 className="mt-4 font-display text-2xl font-extrabold text-forest">
-                Sustainability at Campus Scale
+                Sustainable Campus Dining
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">
-                Matching preparation batches to actual pickup demand lowers water, energy, and organic
-                waste footprints every semester — turning daily campus dining into a measurable
-                sustainability initiative.
+                Preparing closer to real student demand saves ingredients, energy, and money every
+                single day.
               </p>
             </div>
           </div>
@@ -460,8 +457,7 @@ export function LandingPage() {
           <div className="md:col-span-2 space-y-3">
             <BrandLogo variant="light" />
             <p className="max-w-sm text-xs leading-relaxed text-cream-light/75">
-              SmartCanteen AI — An Intelligent AI Agent-Based Canteen Management and Food Waste
-              Reduction System built for modern sustainable campus life.
+              Smart, fast campus food ordering with less daily waste.
             </p>
           </div>
           <div className="space-y-2 text-sm">
@@ -474,10 +470,9 @@ export function LandingPage() {
             </ul>
           </div>
           <div className="space-y-2 text-sm">
-            <p className="font-display font-bold text-amber-harvest">Operations</p>
+            <p className="font-display font-bold text-amber-harvest">Staff</p>
             <ul className="space-y-1.5 text-xs text-cream-light/80">
-              <li><Link to="/admin/login" className="hover:text-white">Administrator Login</Link></li>
-              <li><Link to="/design-system" className="hover:text-white">Design System Hub</Link></li>
+              <li><Link to="/admin/login" className="hover:text-white">Admin Login</Link></li>
             </ul>
           </div>
         </div>

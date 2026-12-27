@@ -105,8 +105,8 @@ export function AdminPreparationPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Food Preparation Batches</h1>
-          <p className="text-sm text-charcoal-muted">Compare demand forecasts against approved kitchen batches and actual cooked yields.</p>
+          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Preparation</h1>
+          <p className="text-sm text-charcoal-muted">Plan cooking batches and record what was actually made.</p>
         </div>
         <Button onClick={() => setAddOpen(true)} className="rounded-full">
           <Plus className="h-4 w-4" />

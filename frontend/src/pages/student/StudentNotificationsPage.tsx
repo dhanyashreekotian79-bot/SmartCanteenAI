@@ -31,7 +31,7 @@ export function StudentNotificationsPage() {
       <div>
         <h1 className="font-display text-3xl font-extrabold text-forest">Notifications</h1>
         <p className="text-sm text-charcoal-muted">
-          Order acceptance, preparation progress, ready-for-pickup alerts, and canteen announcements.
+          Order updates and canteen announcements.
         </p>
       </div>
 

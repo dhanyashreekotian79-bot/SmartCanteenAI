@@ -53,17 +53,17 @@ function AuthShell({
         <div className="relative z-10 max-w-md space-y-5">
           <Badge variant={isAdmin ? "amber" : "ai-live"}>
             {isAdmin ? <ShieldCheck className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5 text-amber-harvest" />}
-            {isAdmin ? "Authorized Administrator Entry" : "Fresh Intelligence Student Portal"}
+            {isAdmin ? "Admin Portal" : "Student Portal"}
           </Badge>
           <h1 className="font-display text-4xl font-extrabold leading-tight">
             {isAdmin
-              ? "Command center for zero-waste campus operations."
-              : "Your campus canteen, intelligently connected."}
+              ? "Simple control for daily canteen work."
+              : "Fresh campus meals, ready when you are."}
           </h1>
           <p className="text-sm leading-relaxed text-cream-light/75">
             {isAdmin
-              ? "Manage live menus, recipes, inventory, order queues, food wastage logs, and human-approved AI recommendations securely."
-              : "Pre-order freshly prepared meals, reserve pickup slots between lectures, track orders live, and dine sustainably."}
+              ? "Manage menus, orders, stock, and daily preparation in one place."
+              : "Order food online, pick a time slot, and skip the queue."}
           </p>
         </div>
 
@@ -187,7 +187,7 @@ export function LoginPage() {
       const user = await login(email, password, rememberSession);
       toast({
         title: `Welcome back, ${user.full_name.split(" ")[0]}!`,
-        description: `Authorized as ${user.role}.`,
+        description: "Signed in successfully.",
         variant: "success",
       });
       if (user.role === "ADMIN") {
@@ -205,8 +205,8 @@ export function LoginPage() {
   return (
     <AuthShell
       variant="student"
-      title="Student Sign In"
-      subtitle="Access your pre-orders, pickup slots, and saved favorites."
+      title="Sign In"
+      subtitle="Order food, choose pickup slots, and track your orders."
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {(error || sessionExpiredMessage) && (
@@ -263,13 +263,6 @@ export function LoginPage() {
           <ArrowRight className="h-4 w-4" />
         </Button>
 
-        <div className="rounded-xl border border-cream-border bg-cream-light p-3 text-xs text-charcoal-muted">
-          <p className="font-semibold text-forest">Demo Student Account (Local Dev)</p>
-          <p className="mt-0.5">
-            <code>aarav@smartcanteen.demo</code> / <code>StudentDemo@2026</code>
-          </p>
-        </div>
-
         <p className="pt-1 text-center text-sm text-charcoal-muted">
           New to SmartCanteen?{" "}
           <Link to="/register" className="font-semibold text-forest hover:underline">
@@ -321,8 +314,8 @@ export function AdminLoginPage() {
   return (
     <AuthShell
       variant="admin"
-      title="Administrator Sign In"
-      subtitle="Restricted access verified server-side via role-based authorization."
+      title="Admin Sign In"
+      subtitle="Sign in to manage canteen orders, menu, and stock."
     >
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {(error || sessionExpiredMessage) && (
@@ -341,7 +334,7 @@ export function AdminLoginPage() {
               required
               autoComplete="email"
               className="pl-10"
-              placeholder="admin@smartcanteen.demo"
+              placeholder="admin@campus.edu"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
@@ -371,20 +364,13 @@ export function AdminLoginPage() {
             onChange={(e) => setRememberSession(e.target.checked)}
             className="h-4 w-4 rounded border-cream-border accent-forest"
           />
-          Remember session on this workstation
+          Keep me signed in on this device
         </label>
 
         <Button type="submit" size="lg" className="w-full rounded-xl" disabled={submitting}>
           <ShieldCheck className="h-4 w-4" />
-          {submitting ? "Verifying…" : "Sign in to Command Center"}
+          {submitting ? "Signing in…" : "Sign in"}
         </Button>
-
-        <div className="rounded-xl border border-amber-harvest/40 bg-amber-tint p-3 text-xs text-charcoal-muted">
-          <p className="font-semibold text-forest">Demo Admin Account (Local Dev Only)</p>
-          <p className="mt-0.5">
-            <code>admin@smartcanteen.demo</code> / <code>AdminDemo@2026</code>
-          </p>
-        </div>
       </form>
     </AuthShell>
   );
@@ -450,8 +436,8 @@ export function RegisterPage() {
   return (
     <AuthShell
       variant="student"
-      title="Create Student Account"
-      subtitle="Join SmartCanteen AI to pre-order meals and skip peak-hour lines."
+      title="Create Account"
+      subtitle="Sign up to order meals and skip the queue."
     >
       <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
         {serverError && (
@@ -588,8 +574,8 @@ export function ForgotPasswordPage() {
   return (
     <AuthShell
       variant="student"
-      title="Password Assistance"
-      subtitle="Check password reset availability for your campus account."
+      title="Forgot Password"
+      subtitle="Enter your email to get help resetting your password."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
@@ -619,7 +605,7 @@ export function ForgotPasswordPage() {
         </div>
         <Button type="submit" size="lg" className="w-full rounded-xl" disabled={submitting}>
           <KeyRound className="h-4 w-4" />
-          {submitting ? "Checking…" : "Request Reset Guidance"}
+          {submitting ? "Sending…" : "Send Reset Request"}
         </Button>
         <p className="text-center text-sm text-charcoal-muted">
           Remembered it?{" "}

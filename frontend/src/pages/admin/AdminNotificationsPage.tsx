@@ -95,9 +95,9 @@ export function AdminNotificationsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Notifications Center</h1>
+          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Notifications</h1>
           <p className="text-sm text-charcoal-muted">
-            Monitor low stock, expiry, delays, wastage, AI approvals, agent failures, and broadcast student announcements.
+            View canteen alerts and send updates to students.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

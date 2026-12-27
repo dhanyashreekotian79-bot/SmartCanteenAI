@@ -67,8 +67,8 @@ export function AdminWastagePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Food Wastage Tracking</h1>
-          <p className="text-sm text-charcoal-muted">Quantify spoilage, expired stock, and over-preparation loss with live summaries.</p>
+          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Food Wastage</h1>
+          <p className="text-sm text-charcoal-muted">Log leftover, expired, or spoiled food to track daily losses.</p>
         </div>
         <Button onClick={() => setOpen(true)} className="rounded-full">
           <Plus className="h-4 w-4" />

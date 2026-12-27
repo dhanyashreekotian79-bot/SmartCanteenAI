@@ -17,6 +17,8 @@ export function AgentHealthIndicator({
   lastRunLabel: string;
 }) {
   const pulseColor = status === "ONLINE" ? "bg-sage-light" : status === "IDLE" ? "bg-amber-harvest" : "bg-danger";
+  const modeLabel =
+    mode === "DETERMINISTIC_FALLBACK" ? "Smart Offline Mode" : mode === "LLM" ? "AI Mode" : mode;
   return (
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sage/30 bg-white/5 p-4 backdrop-blur-sm">
       <div className="flex items-center gap-3.5">
@@ -27,7 +29,7 @@ export function AgentHealthIndicator({
         <div>
           <p className="font-display text-sm font-bold text-cream-light">{name}</p>
           <p className="mt-0.5 text-xs text-sage-light">
-            Planner: <span className="font-semibold text-cream-light">{mode}</span> · Last check {lastRunLabel}
+            Mode: <span className="font-semibold text-cream-light">{modeLabel}</span> · Last check {lastRunLabel}
           </p>
         </div>
       </div>

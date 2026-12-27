@@ -82,8 +82,8 @@ export function AdminApprovalsPage() {
       }),
     onSuccess: (res) => {
       toast({
-        title: `Proposal ${res.status}`,
-        description: res.status === "EXECUTED" ? "Controlled Python mutation verified in SQLite." : "No changes were applied.",
+        title: res.status === "EXECUTED" ? "Approved & Applied" : `Proposal ${res.status.toLowerCase()}`,
+        description: res.status === "EXECUTED" ? "Changes have been saved." : "No changes were made.",
         variant: res.status === "EXECUTED" ? "success" : "warning",
       });
       setReviewing(null);
@@ -113,10 +113,10 @@ export function AdminApprovalsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">
-          AI Recommendation &amp; Approval Center
+          AI Approvals
         </h1>
         <p className="text-sm text-charcoal-muted">
-          Inspect supporting calculations, adjust quantities, comment, and authorize or reject AI recommendations.
+          Review suggested restocks and cooking plans, adjust quantities, and approve or reject.
         </p>
       </div>
 
@@ -133,8 +133,8 @@ export function AdminApprovalsPage() {
       {rows.length === 0 ? (
         <EmptyState
           icon={ShieldCheck}
-          title="No recommendations in this queue"
-          description="Run Demand Analysis or Inventory Check in the AI Control Center to generate real proposals."
+          title="No items in this list"
+          description="Run Demand Analysis or Inventory Check in AI Assistant to generate new suggestions."
         />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
@@ -172,14 +172,22 @@ export function AdminApprovalsPage() {
 
                 {Object.keys(execRes).length > 0 && (
                   <div className="rounded-xl bg-sage-tint/60 p-2.5 text-[11px] text-forest">
-                    <span className="font-bold">Execution Verified: </span>
-                    <code>{JSON.stringify(execRes)}</code>
+                    <span className="font-bold">Applied</span>
+                    {execRes.executed_quantity !== undefined && (
+                      <span> · Quantity: {String(execRes.executed_quantity)}</span>
+                    )}
+                    {execRes.stock_after !== undefined && (
+                      <span> · New stock: {String(execRes.stock_after)}</span>
+                    )}
+                    {execRes.preparation_batch_id !== undefined && (
+                      <span> · Batch #{String(execRes.preparation_batch_id)} scheduled</span>
+                    )}
                   </div>
                 )}
 
                 <div className="flex items-center justify-between border-t border-cream-border/70 pt-3">
                   <span className="text-[11px] text-charcoal-subtle">
-                    Tool: <code>{rec.action_tool_name ?? "advisory"}</code> · {formatRelativeTime(rec.created_at)}
+                    {formatRelativeTime(rec.created_at)}
                   </span>
                   {rec.status === "PENDING_APPROVAL" && (
                     <Button size="sm" onClick={() => openReview(rec)}>

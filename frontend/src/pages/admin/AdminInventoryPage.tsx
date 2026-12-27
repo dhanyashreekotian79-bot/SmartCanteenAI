@@ -122,7 +122,7 @@ export function AdminInventoryPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Inventory &amp; Suppliers</h1>
-          <p className="text-sm text-charcoal-muted">Atomic stock adjustments, supplier tracking, expiry monitoring, and ledger audit.</p>
+          <p className="text-sm text-charcoal-muted">Track ingredients, suppliers, expiry dates, and low-stock alerts.</p>
         </div>
         <Button onClick={() => setAddOpen(true)} className="rounded-full">
           <Plus className="h-4 w-4" />
@@ -138,7 +138,7 @@ export function AdminInventoryPage() {
               <ShoppingCart className="h-4 w-4 text-amber-deep" />
               Restocking Suggestions ({suggestQuery.data?.length})
             </CardTitle>
-            <CardDescription>Computed live from ingredients at or below minimum stock.</CardDescription>
+            <CardDescription>Items at or below minimum stock.</CardDescription>
           </CardHeader>
           <CardContent className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {suggestQuery.data?.map((s) => (
@@ -191,7 +191,7 @@ export function AdminInventoryPage() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setAdjustTarget(null)}>Cancel</Button>
             <Button disabled={!adjustForm.quantity || !adjustForm.reason.trim() || adjustMutation.isPending} onClick={() => adjustMutation.mutate()}>
-              Commit Adjustment
+              Save Update
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -202,7 +202,7 @@ export function AdminInventoryPage() {
         <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>Ledger — {ledgerTarget?.name}</DialogTitle>
-            <DialogDescription>Immutable stock transaction history.</DialogDescription>
+            <DialogDescription>Complete stock history.</DialogDescription>
           </DialogHeader>
           <div className="max-h-72 divide-y divide-cream-border overflow-y-auto text-xs">
             {(txQuery.data ?? []).map((tx) => (

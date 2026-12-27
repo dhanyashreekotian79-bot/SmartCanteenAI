@@ -39,8 +39,8 @@ export function AdminSettingsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">System Settings</h1>
-          <p className="text-sm text-charcoal-muted">Configure canteen hours, buffers, cancellation rules, notifications, and AI toggles.</p>
+          <h1 className="font-display text-2xl font-extrabold text-forest sm:text-3xl">Settings</h1>
+          <p className="text-sm text-charcoal-muted">Update canteen hours, order rules, and alert settings.</p>
         </div>
         <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="rounded-full">
           <Save className="h-4 w-4" />
@@ -50,8 +50,8 @@ export function AdminSettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Operational Configuration</CardTitle>
-          <CardDescription>All changes are audited and applied live across portals.</CardDescription>
+          <CardTitle>Canteen Settings</CardTitle>
+          <CardDescription>Changes apply immediately.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 sm:grid-cols-2">
           {(settingsQuery.data ?? []).map((s) => (

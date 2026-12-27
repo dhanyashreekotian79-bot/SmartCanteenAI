@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Bot, Send, Sparkles, Wrench } from "lucide-react";
+import { Bot, Send, Sparkles } from "lucide-react";
 import { FoodCard } from "@/components/student/FoodCard";
 import { FoodDetailModal } from "@/components/student/FoodDetailModal";
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +38,7 @@ export function StudentAssistantPage() {
       id: "welcome",
       role: "ASSISTANT",
       content:
-        "Hi! I'm your SmartCanteen AI food assistant. I run live read-only tools against today's menu and your own orders — ask me about budget picks, categories, availability, or wait times!",
+        "Hi! Ask me what food is available today, meal ideas under your budget, wait times, or your order status.",
     },
   ]);
 
@@ -86,15 +86,15 @@ export function StudentAssistantPage() {
               <Bot className="h-6 w-6" />
             </div>
             <div>
-              <h1 className="font-display text-2xl font-extrabold">AI Food Assistant</h1>
+              <h1 className="font-display text-2xl font-extrabold">AI Food Guide</h1>
               <p className="text-xs text-sage-light">
-                Connected to registered read-only backend tools · Scoped strictly to your own orders
+                Get quick meal suggestions, wait times, and order updates.
               </p>
             </div>
           </div>
           <Badge variant="ai-live">
             <Sparkles className="h-3 w-3 text-amber-harvest" />
-            Live DB Grounded
+            Live
           </Badge>
         </div>
 
@@ -128,20 +128,6 @@ export function StudentAssistantPage() {
                 {turn.content.replace(/\*\*/g, "")}
               </div>
 
-              {turn.toolsUsed && turn.toolsUsed.length > 0 && (
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {turn.toolsUsed.map((tool, i) => (
-                    <span
-                      key={`${turn.id}-t-${i}`}
-                      className="inline-flex items-center gap-1 rounded-full bg-sage-tint px-2.5 py-0.5 text-[10px] font-semibold text-forest tabular-nums"
-                    >
-                      <Wrench className="h-3 w-3 text-sage-dark" />
-                      {tool.tool_name} · {tool.duration_ms}ms
-                    </span>
-                  ))}
-                </div>
-              )}
-
               {turn.suggestedItems && turn.suggestedItems.length > 0 && (
                 <div className="mt-3 grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {turn.suggestedItems.map((item) => (
@@ -160,7 +146,7 @@ export function StudentAssistantPage() {
           {chatMutation.isPending && (
             <div className="inline-flex items-center gap-2 rounded-2xl bg-cream px-4 py-2.5 text-xs font-medium text-charcoal-muted">
               <Sparkles className="h-3.5 w-3.5 animate-pulse text-amber-deep" />
-              Running live backend tool…
+              Checking live menu…
             </div>
           )}
         </div>

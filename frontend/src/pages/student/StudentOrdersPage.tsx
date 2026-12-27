@@ -142,9 +142,9 @@ export function StudentOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-extrabold text-forest">Orders &amp; Live Tracking</h1>
+          <h1 className="font-display text-3xl font-extrabold text-forest">Orders</h1>
           <p className="text-sm text-charcoal-muted">
-            Monitor order progress, reorder favorites, review cancellations, and rate completed meals.
+            Track live order status, reorder favorites, or rate completed meals.
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => void ordersQuery.refetch()} className="rounded-full bg-white">
@@ -175,8 +175,8 @@ export function StudentOrdersPage() {
         />
       ) : orders.length === 0 ? (
         <EmptyState
-          title="No orders in this view"
-          description="Place an order from the fresh campus menu to see live tracking here."
+          title="No orders yet"
+          description="Place an order from the menu to track it here."
         />
       ) : (
         <div className="space-y-4">
@@ -273,7 +273,7 @@ export function StudentOrdersPage() {
         open={cancelTarget !== null}
         onOpenChange={(open) => !open && setCancelTarget(null)}
         title={`Cancel ${cancelTarget?.order_number ?? "order"}?`}
-        description="Pending pay-at-counter orders can be cancelled safely. Reserved pickup slots and ingredient stock will be restored."
+        description="Pending orders can be cancelled safely. Your pickup slot will be freed up."
         confirmLabel="Yes, Cancel Order"
         destructive
         loading={cancelMutation.isPending}
