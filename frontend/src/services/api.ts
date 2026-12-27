@@ -6,9 +6,11 @@ import type {
   AuthTokenResponse,
   Cart,
   Feedback,
+  FeedbackCategory,
   FoodCategory,
   FoodItem,
   FoodItemDetail,
+  GeneralFeedback,
   HealthResponse,
   NotificationListResponse,
   NotificationRecord,
@@ -198,6 +200,12 @@ export const api = {
 
   submitFeedback: (orderId: number, payload: { rating: number; comment?: string }) =>
     request<Feedback>(`/orders/${orderId}/feedback`, { method: "POST", body: JSON.stringify(payload) }),
+
+  submitGeneralFeedback: (payload: { rating: number; category: FeedbackCategory; comment?: string }) =>
+    request<GeneralFeedback>("/student/feedback", { method: "POST", body: JSON.stringify(payload) }),
+
+  myGeneralFeedback: (limit = 10) =>
+    request<GeneralFeedback[]>(`/student/feedback?limit=${limit}`),
 
   notifications: (unreadOnly = false) =>
     request<NotificationListResponse>(`/notifications?unread_only=${unreadOnly}`),

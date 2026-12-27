@@ -238,6 +238,28 @@ class Feedback(Base):
     user: Mapped["User"] = relationship(back_populates="feedback_entries")
 
 
+class GeneralFeedback(Base):
+    """General canteen and app experience feedback submitted from the student dashboard."""
+
+    __tablename__ = "canteen_feedback"
+    __table_args__ = (
+        CheckConstraint("rating >= 1 AND rating <= 5", name="valid_general_rating_range"),
+        CheckConstraint(
+            "category IN ('GENERAL','FOOD_QUALITY','SERVICE','APP_EXPERIENCE','SUGGESTION')",
+            name="valid_general_feedback_category",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    category: Mapped[str] = mapped_column(String(30), nullable=False, default="GENERAL")
+    rating: Mapped[int] = mapped_column(Integer, nullable=False)
+    comment: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False, index=True)
+
+    user: Mapped["User"] = relationship()
+
+
 class Notification(Base):
     """In-app notification or operational alert delivered to a user."""
 

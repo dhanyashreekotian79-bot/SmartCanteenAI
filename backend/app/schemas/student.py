@@ -109,6 +109,44 @@ class FeedbackResponse(BaseModel):
     created_at: datetime
 
 
+class GeneralFeedbackCreateRequest(BaseModel):
+    rating: int = Field(..., ge=1, le=5)
+    category: str = Field(
+        default="GENERAL",
+        pattern="^(GENERAL|FOOD_QUALITY|SERVICE|APP_EXPERIENCE|SUGGESTION)$",
+    )
+    comment: Optional[str] = Field(default=None, max_length=600)
+
+
+class GeneralFeedbackResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+    category: str
+    rating: int
+    comment: Optional[str] = None
+    created_at: datetime
+
+
+class AdminFeedbackItem(BaseModel):
+    id: str
+    source: str
+    student_name: str
+    student_email: str
+    category: str
+    rating: int
+    comment: Optional[str] = None
+    order_number: Optional[str] = None
+    created_at: datetime
+
+
+class AdminFeedbackSummaryResponse(BaseModel):
+    total_count: int
+    avg_rating: float
+    items: List[AdminFeedbackItem]
+
+
 class OrderResponse(BaseModel):
     id: int
     order_number: str

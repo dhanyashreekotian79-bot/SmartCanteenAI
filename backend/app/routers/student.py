@@ -12,7 +12,7 @@ from app.core.deps import get_current_user, require_admin, require_roles
 from app.core.exceptions import BusinessRuleError, NotFoundError
 from app.core.security import utc_now
 from app.models.enums import NotificationSeverity, NotificationType, OrderStatus, PaymentStatus, UserRole
-from app.models.operations import Notification, Order, OrderStatusHistory
+from app.models.operations import GeneralFeedback, Notification, Order, OrderStatusHistory
 from app.models.user import User
 from app.schemas.common import MessageResponse, PaginatedResponse
 from app.schemas.student import (
@@ -25,6 +25,8 @@ from app.schemas.student import (
     CheckoutRequest,
     FeedbackCreateRequest,
     FeedbackResponse,
+    GeneralFeedbackCreateRequest,
+    GeneralFeedbackResponse,
     NotificationListResponse,
     NotificationResponse,
     OrderCancelRequest,
@@ -193,6 +195,69 @@ def submit_feedback(
     db: Session = Depends(get_db),
 ) -> FeedbackResponse:
     return StudentOrderService(db).submit_feedback(order_id, current_user, payload)
+
+
+# --- General Student Dashboard Feedback ---
+@router.post(
+    "/student/feedback",
+    response_model=GeneralFeedbackResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Submit general canteen or app feedback from the student dashboard",
+)
+def submit_general_feedback(
+    payload: GeneralFeedbackCreateRequest,
+    current_user: User = Depends(require_student_or_admin),
+    db: Session = Depends(get_db),
+) -> GeneralFeedbackResponse:
+    comment_clean = payload.comment.strip() if payload.comment else None
+    with db_transaction(db):
+        entry = GeneralFeedback(
+            user_id=current_user.id,
+            category=payload.category,
+            rating=payload.rating,
+            comment=comment_clean or None,
+        )
+        db.add(entry)
+        db.flush()
+
+        # Alert active administrators about the new feedback
+        admins = db.query(User.id).filter(User.role == UserRole.ADMIN.value, User.is_active.is_(True)).all()
+        label = payload.category.replace("_", " ").title()
+        msg = comment_clean or f"{current_user.full_name} rated {label} {payload.rating}/5."
+        for (admin_id,) in admins:
+            db.add(
+                Notification(
+                    user_id=admin_id,
+                    notification_type=NotificationType.SYSTEM.value,
+                    severity=NotificationSeverity.INFO.value if payload.rating >= 3 else NotificationSeverity.WARNING.value,
+                    title=f"New Feedback ({payload.rating}/5) — {label}",
+                    message=msg[:300],
+                    related_entity_type="canteen_feedback",
+                    related_entity_id=entry.id,
+                )
+            )
+    db.refresh(entry)
+    return GeneralFeedbackResponse.model_validate(entry)
+
+
+@router.get(
+    "/student/feedback",
+    response_model=List[GeneralFeedbackResponse],
+    summary="List caller's own dashboard feedback submissions",
+)
+def list_my_general_feedback(
+    limit: int = Query(default=10, ge=1, le=50),
+    current_user: User = Depends(require_student_or_admin),
+    db: Session = Depends(get_db),
+) -> List[GeneralFeedbackResponse]:
+    rows = (
+        db.query(GeneralFeedback)
+        .filter(GeneralFeedback.user_id == current_user.id)
+        .order_by(GeneralFeedback.created_at.desc(), GeneralFeedback.id.desc())
+        .limit(limit)
+        .all()
+    )
+    return [GeneralFeedbackResponse.model_validate(r) for r in rows]
 
 
 # --- Admin Order Transition (enables full lifecycle testing & student notifications) ---

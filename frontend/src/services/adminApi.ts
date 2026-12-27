@@ -1,5 +1,5 @@
 import { getStoredToken } from "@/services/api";
-import type { FoodItemDetail, Order, PickupSlot } from "@/types/api";
+import type { AdminFeedbackSummary, FoodItemDetail, Order, PickupSlot } from "@/types/api";
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "/api/v1";
 
@@ -286,4 +286,5 @@ export const adminApi = {
   updateSettings: (updates: Record<string, string>) =>
     adminReq<SettingItem[]>("/admin/settings", { method: "PATCH", body: JSON.stringify({ updates }) }),
   auditLogs: () => adminReq<AuditLogItem[]>("/admin/audit-logs"),
+  feedback: (limit = 40) => adminReq<AdminFeedbackSummary>(`/admin/feedback?limit=${limit}`),
 };

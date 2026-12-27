@@ -8,12 +8,13 @@ from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, Query, UploadFile, status
 from fastapi.responses import PlainTextResponse
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.config import settings
 from app.core.database import get_db
 from app.core.deps import require_admin
 from app.core.exceptions import BusinessRuleError
+from app.models.operations import Feedback, GeneralFeedback
 from app.models.user import User
 from app.schemas.admin import (
     AdminDashboardResponse,
@@ -44,7 +45,12 @@ from app.schemas.admin import (
 )
 from app.schemas.catalog import FoodItemDetailResponse, SupplierResponse
 from app.schemas.common import MessageResponse
-from app.schemas.student import OrderResponse, PickupSlotResponse
+from app.schemas.student import (
+    AdminFeedbackItem,
+    AdminFeedbackSummaryResponse,
+    OrderResponse,
+    PickupSlotResponse,
+)
 from app.services.admin_service import AdminService
 from app.services.catalog_service import CatalogService
 
@@ -347,3 +353,59 @@ def admin_list_audit_logs(
     db: Session = Depends(get_db),
 ) -> List[AuditLogResponse]:
     return AdminService(db).list_audit_logs(limit=limit)
+
+
+# --- Student Feedback (General + Order Feedback) ---
+@router.get("/feedback", response_model=AdminFeedbackSummaryResponse, summary="List all student feedback")
+def admin_list_feedback(
+    limit: int = Query(default=40, ge=1, le=100),
+    _admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> AdminFeedbackSummaryResponse:
+    general_rows = (
+        db.query(GeneralFeedback)
+        .options(joinedload(GeneralFeedback.user))
+        .order_by(GeneralFeedback.created_at.desc(), GeneralFeedback.id.desc())
+        .all()
+    )
+    order_rows = (
+        db.query(Feedback)
+        .options(joinedload(Feedback.user), joinedload(Feedback.order))
+        .order_by(Feedback.created_at.desc(), Feedback.id.desc())
+        .all()
+    )
+
+    items: List[AdminFeedbackItem] = []
+    for g in general_rows:
+        items.append(
+            AdminFeedbackItem(
+                id=f"gen-{g.id}",
+                source="DASHBOARD",
+                student_name=g.user.full_name if g.user else "Student",
+                student_email=g.user.email if g.user else "",
+                category=g.category,
+                rating=g.rating,
+                comment=g.comment,
+                order_number=None,
+                created_at=g.created_at,
+            )
+        )
+    for o in order_rows:
+        items.append(
+            AdminFeedbackItem(
+                id=f"ord-{o.id}",
+                source="ORDER",
+                student_name=o.user.full_name if o.user else "Student",
+                student_email=o.user.email if o.user else "",
+                category="ORDER",
+                rating=o.rating,
+                comment=o.comment,
+                order_number=o.order.order_number if o.order else None,
+                created_at=o.created_at,
+            )
+        )
+
+    items.sort(key=lambda x: x.created_at, reverse=True)
+    total = len(items)
+    avg = round(sum(i.rating for i in items) / total, 2) if total > 0 else 0.0
+    return AdminFeedbackSummaryResponse(total_count=total, avg_rating=avg, items=items[:limit])

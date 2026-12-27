@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   Bell,
   Clock,
+  MessageSquareHeart,
   Search,
   Sparkles,
+  Star,
   Store,
   UtensilsCrossed,
 } from "lucide-react";
@@ -17,11 +19,13 @@ import { ErrorState, FoodCardSkeleton, StatCardSkeleton } from "@/components/sha
 import { StatusBadge } from "@/components/shared/StatusBadges";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Input, Textarea } from "@/components/ui/input";
+import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
-import { api } from "@/services/api";
-import { formatCurrency } from "@/lib/utils";
+import { api, ApiError } from "@/services/api";
+import { cn, formatCurrency, formatRelativeTime } from "@/lib/utils";
+import type { FeedbackCategory } from "@/types/api";
 
 const STATUS_DISPLAY: Record<string, string> = {
   PENDING: "Order placed",
@@ -32,12 +36,57 @@ const STATUS_DISPLAY: Record<string, string> = {
   CANCELLED: "Cancelled",
 };
 
+const FEEDBACK_CATEGORIES: { value: FeedbackCategory; label: string }[] = [
+  { value: "FOOD_QUALITY", label: "Food Quality" },
+  { value: "SERVICE", label: "Service" },
+  { value: "APP_EXPERIENCE", label: "App Experience" },
+  { value: "SUGGESTION", label: "Suggestion" },
+];
+
 export function StudentDashboardPage() {
   const { user } = useAuth();
   const { addItem } = useCart();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [detailId, setDetailId] = useState<number | null>(null);
+  const [fbRating, setFbRating] = useState(5);
+  const [fbCategory, setFbCategory] = useState<FeedbackCategory>("FOOD_QUALITY");
+  const [fbComment, setFbComment] = useState("");
+
+  const myFeedbackQuery = useQuery({
+    queryKey: ["my-general-feedback", user?.id],
+    queryFn: () => api.myGeneralFeedback(5),
+    enabled: Boolean(user),
+  });
+
+  const feedbackMutation = useMutation({
+    mutationFn: () =>
+      api.submitGeneralFeedback({
+        rating: fbRating,
+        category: fbCategory,
+        comment: fbComment.trim() || undefined,
+      }),
+    onSuccess: () => {
+      toast({
+        title: "Feedback sent!",
+        description: "Thank you — the canteen team can see your feedback now.",
+        variant: "success",
+      });
+      setFbComment("");
+      setFbRating(5);
+      void queryClient.invalidateQueries({ queryKey: ["my-general-feedback"] });
+      void queryClient.invalidateQueries({ queryKey: ["admin-feedback"] });
+    },
+    onError: (err) => {
+      toast({
+        title: "Could not send feedback",
+        description: err instanceof ApiError ? err.message : "Please try again.",
+        variant: "error",
+      });
+    },
+  });
 
   const dashQuery = useQuery({
     queryKey: ["student-dashboard", user?.id],
@@ -266,6 +315,112 @@ export function StudentDashboardPage() {
           </div>
         </section>
       )}
+
+      {/* Share Feedback Card */}
+      <section className="rounded-3xl border border-cream-border bg-white p-6 shadow-panel">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sage-tint text-forest">
+              <MessageSquareHeart className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="font-display text-xl font-extrabold text-forest">Share Your Feedback</h2>
+              <p className="text-xs text-charcoal-muted">
+                Help us improve food quality, speed, and your canteen experience.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            feedbackMutation.mutate();
+          }}
+          className="mt-5 grid gap-5 lg:grid-cols-12"
+        >
+          <div className="space-y-4 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2">
+              {FEEDBACK_CATEGORIES.map((cat) => (
+                <button
+                  key={cat.value}
+                  type="button"
+                  onClick={() => setFbCategory(cat.value)}
+                  className={cn(
+                    "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                    fbCategory === cat.value
+                      ? "bg-forest text-cream-light"
+                      : "border border-cream-border bg-cream-light/70 text-charcoal-muted hover:text-forest"
+                  )}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <span className="mr-2 text-xs font-semibold text-forest">Rating:</span>
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => setFbRating(star)}
+                  className="p-0.5 transition-transform hover:scale-110"
+                  aria-label={`Rate ${star} stars`}
+                >
+                  <Star
+                    className={cn(
+                      "h-6 w-6",
+                      star <= fbRating ? "fill-amber-harvest text-amber-harvest" : "text-cream-border"
+                    )}
+                  />
+                </button>
+              ))}
+              <span className="ml-1.5 text-xs font-bold text-forest tabular-nums">{fbRating}/5</span>
+            </div>
+
+            <Textarea
+              rows={3}
+              maxLength={600}
+              placeholder="Write a quick comment or suggestion (optional)…"
+              value={fbComment}
+              onChange={(e) => setFbComment(e.target.value)}
+              className="bg-cream-light/40"
+            />
+
+            <Button type="submit" className="rounded-full px-6" disabled={feedbackMutation.isPending}>
+              {feedbackMutation.isPending ? "Sending…" : "Submit Feedback"}
+            </Button>
+          </div>
+
+          <div className="space-y-2.5 rounded-2xl border border-cream-border/80 bg-cream-light/60 p-4 lg:col-span-5">
+            <p className="text-xs font-bold uppercase tracking-wider text-forest">Your Recent Feedback</p>
+            {(myFeedbackQuery.data ?? []).length === 0 ? (
+              <p className="py-4 text-xs text-charcoal-muted">
+                You haven&apos;t sent feedback yet. Share a thought anytime!
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {myFeedbackQuery.data?.slice(0, 3).map((item) => (
+                  <div key={item.id} className="rounded-xl bg-white p-3 text-xs shadow-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-forest">
+                        {item.category.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5 font-bold text-amber-deep tabular-nums">
+                        <Star className="h-3 w-3 fill-amber-harvest text-amber-harvest" />
+                        {item.rating}/5
+                      </span>
+                    </div>
+                    {item.comment && <p className="mt-1 text-charcoal-muted">{item.comment}</p>}
+                    <p className="mt-1 text-[10px] text-charcoal-subtle">{formatRelativeTime(item.created_at)}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </form>
+      </section>
 
       <FoodDetailModal foodItemId={detailId} open={detailId !== null} onOpenChange={(o) => !o && setDetailId(null)} />
     </div>

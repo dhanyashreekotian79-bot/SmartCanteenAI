@@ -8,8 +8,10 @@ import {
   CheckCircle2,
   ClipboardList,
   IndianRupee,
+  MessageSquareHeart,
   Package,
   RefreshCw,
+  Star,
   Trash2,
 } from "lucide-react";
 import {
@@ -44,6 +46,12 @@ export function AdminDashboardPage() {
   const query = useQuery({
     queryKey: ["admin-dashboard", targetDate],
     queryFn: () => adminApi.dashboard(targetDate),
+    refetchInterval: 30_000,
+  });
+
+  const feedbackQuery = useQuery({
+    queryKey: ["admin-feedback"],
+    queryFn: () => adminApi.feedback(20),
     refetchInterval: 30_000,
   });
 
@@ -93,7 +101,7 @@ export function AdminDashboardPage() {
             onChange={(e) => setTargetDate(e.target.value)}
             className="h-9 w-40 bg-white text-xs"
           />
-          <Button variant="outline" size="sm" onClick={() => void query.refetch()} className="bg-white">
+          <Button variant="outline" size="sm" onClick={() => { void query.refetch(); void feedbackQuery.refetch(); }} className="bg-white">
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
           </Button>
@@ -342,6 +350,71 @@ export function AdminDashboardPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Student Feedback Panel */}
+      <Card>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 space-y-0">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sage-tint text-forest">
+              <MessageSquareHeart className="h-4 w-4" />
+            </div>
+            <div>
+              <CardTitle>Student Feedback</CardTitle>
+              <CardDescription>Reviews and suggestions submitted by students.</CardDescription>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Badge variant="amber" className="gap-1 tabular-nums">
+              <Star className="h-3 w-3 fill-amber-deep text-amber-deep" />
+              {feedbackQuery.data && feedbackQuery.data.total_count > 0
+                ? `${feedbackQuery.data.avg_rating.toFixed(1)} avg`
+                : "No ratings yet"}
+            </Badge>
+            <Badge variant="sage" className="tabular-nums">
+              {feedbackQuery.data?.total_count ?? 0} total
+            </Badge>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {(feedbackQuery.data?.items ?? []).length === 0 ? (
+            <p className="py-6 text-center text-sm text-charcoal-muted">
+              No student feedback submitted yet.
+            </p>
+          ) : (
+            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {feedbackQuery.data?.items.slice(0, 9).map((fb) => (
+                <div
+                  key={fb.id}
+                  className="flex flex-col justify-between rounded-2xl border border-cream-border bg-cream-light/50 p-4"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-bold text-forest">{fb.student_name}</p>
+                        <p className="text-[11px] font-medium text-sage-dark">
+                          {fb.source === "ORDER" && fb.order_number
+                            ? `Order ${fb.order_number}`
+                            : fb.category.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+                        </p>
+                      </div>
+                      <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-amber-tint px-2 py-0.5 text-xs font-bold text-forest tabular-nums">
+                        <Star className="h-3 w-3 fill-amber-harvest text-amber-harvest" />
+                        {fb.rating}/5
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs leading-relaxed text-charcoal-muted">
+                      {fb.comment || "Left a star rating."}
+                    </p>
+                  </div>
+                  <p className="mt-3 text-[10px] text-charcoal-subtle">
+                    {formatRelativeTime(fb.created_at)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

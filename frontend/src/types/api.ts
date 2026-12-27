@@ -173,6 +173,40 @@ export interface Feedback {
   created_at: string;
 }
 
+export type FeedbackCategory =
+  | "GENERAL"
+  | "FOOD_QUALITY"
+  | "SERVICE"
+  | "APP_EXPERIENCE"
+  | "SUGGESTION";
+
+export interface GeneralFeedback {
+  id: number;
+  user_id: number;
+  category: FeedbackCategory;
+  rating: number;
+  comment?: string | null;
+  created_at: string;
+}
+
+export interface AdminFeedbackItem {
+  id: string;
+  source: "DASHBOARD" | "ORDER";
+  student_name: string;
+  student_email: string;
+  category: string;
+  rating: number;
+  comment?: string | null;
+  order_number?: string | null;
+  created_at: string;
+}
+
+export interface AdminFeedbackSummary {
+  total_count: number;
+  avg_rating: number;
+  items: AdminFeedbackItem[];
+}
+
 export interface Order {
   id: number;
   order_number: string;
